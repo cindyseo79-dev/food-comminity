@@ -307,7 +307,32 @@ Foundation/Iconography
 6. **빌드** — `npm run build`와 `npm run build-storybook`이 통과해야 한다.
    §5.2 팔레트 초기화 후 미정의 색 클래스가 남아있지 않은지 확인하는 목적도 있다.
 
-## 10. 후속 작업 (이번 범위 밖)
+## 10. 구현 중 확정된 변경
+
+스펙 작성 시점에 예상하지 못했던 것들. 모두 검증을 거쳐 반영했다.
+
+**팔레트 라벨을 스와치 밖으로 옮겼다.** 원본 프레임은 색 블록 안에 step·hex 텍스트를 넣는데,
+그대로 옮기면 a11y 애드온이 `color-contrast` Serious 위반 14건을 보고한다. 전경색을 명암비 기준으로
+최적 선택해도 4건이 남는다 — `brand-500`(최대 4.40:1), `neutral-500`(4.33), `blue-500`(4.41),
+`red-500`(3.94) 은 `neutral-50` 이든 `neutral-900` 이든 4.5:1 에 도달할 수 없다. 색 블록과 라벨을
+분리해 66개 전부 AA 를 만족시켰다. 이 4개 색의 제약은 Contrast 스토리에 계산 결과로 문서화했다.
+
+**Contrast 스토리만 `color-contrast` 규칙을 끈다.** 이 스토리는 기준 미달 조합을 의도적으로 렌더해
+어느 단계가 실패하는지 보여주는 것이 목적이다. 화면에 Fail / AA Large 라벨이 이미 표시된다.
+
+**`Playground` 스토리를 추가했다.** `meta.component` 를 지정하면 autodocs 가 프로퍼티 표를 만들지만
+모든 스토리에 필수 args 가 요구된다. Gallery/Scale 은 자체 `render` 를 쓰므로 meta 레벨 args 를 주고,
+Controls 패널이 의미를 갖도록 args 를 실제로 소비하는 Playground 를 `Text`·`Icon` 각각에 넣었다.
+
+**eslint 에 `storybook-static/**` 무시를 추가했다.** flat config 의 `globalIgnores` 가
+`eslint-config-next` 기본값을 덮어쓰는데 여기에 빌드 산출물이 빠져 있었다. eslint 는 `.gitignore` 를
+읽지 않으므로 `build-storybook` 후 minified 번들에서 13,390건이 보고됐다.
+
+**`lucide-react@1.27.0` 아이콘은 함수가 아니다.** `forwardRef` 객체(`$$typeof:
+Symbol(react.forward_ref)`)여서 `typeof === 'function'` 검사가 36개 전부 실패했다. 테스트를
+React 컴포넌트 판정으로 바꿨다. 스펙 §7.1 의 15개 별칭 이름은 전부 실제 export 와 일치했다.
+
+## 11. 후속 작업 (이번 범위 밖)
 
 - `.pen` 원본의 stale 텍스트 라벨 수정: brand 행의 hex 11개, 행 이름 `Brand / Cobalt`, `31 SEMANTICS` 배지.
 - Tailwind 타이포그래피 네임스페이스(`--text-*`, `--font-weight-*`, `--leading-*`) 초기화 (§5.2 참고).

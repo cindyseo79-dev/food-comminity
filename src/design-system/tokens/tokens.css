@@ -1,0 +1,200 @@
+/**
+ * 디자인 토큰 — 진실 공급원.
+ *
+ * 출처: untitled.pen · mcp__pencil__get_variables (2026-07-30)
+ * 미러: tokens.ts (문서 표 렌더용). tokens.test.ts 가 두 파일의 일치를 강제한다.
+ *
+ * 토큰 이름은 Pencil 변수명을 그대로 쓴다. 디자이너가 말하는 이름으로 개발자가 찾을 수 있어야 한다.
+ * 그래서 `text-text-muted` 처럼 다소 어색한 유틸리티가 나오지만 모호하지 않다.
+ */
+
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Tailwind 기본 팔레트 초기화.
+     디자인에 없는 bg-orange-500, text-zinc-400 등이 아무것도 생성하지 않게 되어 색 이탈이 차단된다.
+     transparent / currentColor 는 테마 색이 아니라 유틸리티 내장 키워드이므로 영향받지 않는다. */
+  --color-*: initial;
+
+  /* 초기화에 함께 지워지므로 되살린다. */
+  --color-white: #fff;
+  --color-black: #000;
+
+  /* ── 프리미티브 · brand (BRAND) ───────────────────────────────── */
+  --color-brand-50: #FFF4EF;
+  --color-brand-100: #FFE5D8;
+  --color-brand-200: #FFC9B3;
+  --color-brand-300: #FFA27F;
+  --color-brand-400: #F57A4F;
+  --color-brand-500: #E4572E;
+  --color-brand-600: #C83D18;
+  --color-brand-700: #A52F12;
+  --color-brand-800: #842814;
+  --color-brand-900: #6B2416;
+  --color-brand-950: #3B0F08;
+
+  /* ── 프리미티브 · neutral (NEUTRAL) ───────────────────────────── */
+  --color-neutral-50: #F7F6F2;
+  --color-neutral-100: #EEEDE8;
+  --color-neutral-200: #DEDDD7;
+  --color-neutral-300: #C8C7C1;
+  --color-neutral-400: #A7A6A0;
+  --color-neutral-500: #85847F;
+  --color-neutral-600: #666662;
+  --color-neutral-700: #4A4A47;
+  --color-neutral-800: #30312F;
+  --color-neutral-900: #1F211F;
+  --color-neutral-950: #121412;
+
+  /* ── 프리미티브 · amber (WARNING) ─────────────────────────────── */
+  --color-amber-50: #FFF8E6;
+  --color-amber-100: #FFEEC2;
+  --color-amber-200: #FFDF85;
+  --color-amber-300: #FBCD4F;
+  --color-amber-400: #F5B725;
+  --color-amber-500: #E99A0B;
+  --color-amber-600: #C97806;
+  --color-amber-700: #9E5608;
+  --color-amber-800: #7F440D;
+  --color-amber-900: #68380F;
+  --color-amber-950: #3D1D05;
+
+  /* ── 프리미티브 · green (SUCCESS) ─────────────────────────────── */
+  --color-green-50: #ECF8F0;
+  --color-green-100: #D6F0DE;
+  --color-green-200: #ACE1BC;
+  --color-green-300: #7CCB95;
+  --color-green-400: #4CB36E;
+  --color-green-500: #2F9D59;
+  --color-green-600: #218047;
+  --color-green-700: #1D653B;
+  --color-green-800: #1B5032;
+  --color-green-900: #17422B;
+  --color-green-950: #0B2517;
+
+  /* ── 프리미티브 · blue (INFO) ─────────────────────────────────── */
+  --color-blue-50: #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-200: #BFDBFE;
+  --color-blue-300: #93C5FD;
+  --color-blue-400: #60A5FA;
+  --color-blue-500: #3B82F6;
+  --color-blue-600: #2563EB;
+  --color-blue-700: #1D4ED8;
+  --color-blue-800: #1E40AF;
+  --color-blue-900: #1E3A8A;
+  --color-blue-950: #172554;
+
+  /* ── 프리미티브 · red (ERROR) ─────────────────────────────────── */
+  --color-red-50: #FFF0F1;
+  --color-red-100: #FFE0E3;
+  --color-red-200: #FFC2C8;
+  --color-red-300: #F598A4;
+  --color-red-400: #E66A79;
+  --color-red-500: #D84C5B;
+  --color-red-600: #B93245;
+  --color-red-700: #98283A;
+  --color-red-800: #7E2635;
+  --color-red-900: #692432;
+  --color-red-950: #3B0D18;
+
+  /* ── 시맨틱 · background (17) ─────────────────────────────────────
+     리터럴 hex 금지. 반드시 프리미티브를 참조한다. */
+  --color-background-brand: var(--color-brand-600);
+  --color-background-brand-subtle: var(--color-brand-50);
+  --color-background-default: var(--color-neutral-50);
+  --color-background-destructive: var(--color-red-700);
+  --color-background-disabled: var(--color-neutral-200);
+  --color-background-elevated: var(--color-neutral-50);
+  --color-background-error: var(--color-red-50);
+  --color-background-error-strong: var(--color-red-700);
+  --color-background-info: var(--color-blue-50);
+  --color-background-info-strong: var(--color-blue-700);
+  --color-background-inverse: var(--color-neutral-900);
+  --color-background-secondary: var(--color-neutral-800);
+  --color-background-success: var(--color-green-50);
+  --color-background-success-strong: var(--color-green-700);
+  --color-background-surface: var(--color-neutral-100);
+  --color-background-warning: var(--color-amber-50);
+  --color-background-warning-strong: var(--color-amber-800);
+
+  /* ── 시맨틱 · text (13) ──────────────────────────────────────── */
+  --color-text-brand: var(--color-brand-700);
+  --color-text-default: var(--color-neutral-900);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-error: var(--color-red-700);
+  --color-text-info: var(--color-blue-700);
+  --color-text-inverse: var(--color-neutral-50);
+  --color-text-muted: var(--color-neutral-600);
+  --color-text-on-brand: var(--color-neutral-50);
+  --color-text-on-destructive: var(--color-neutral-50);
+  --color-text-on-secondary: var(--color-neutral-50);
+  --color-text-subtle: var(--color-neutral-700);
+  --color-text-success: var(--color-green-700);
+  --color-text-warning: var(--color-amber-800);
+
+  /* ── 시맨틱 · border (9) ─────────────────────────────────────── */
+  --color-border-brand: var(--color-brand-400);
+  --color-border-default: var(--color-neutral-200);
+  --color-border-disabled: var(--color-neutral-200);
+  --color-border-error: var(--color-red-300);
+  --color-border-focus: var(--color-brand-600);
+  --color-border-info: var(--color-blue-300);
+  --color-border-strong: var(--color-neutral-400);
+  --color-border-success: var(--color-green-300);
+  --color-border-warning: var(--color-amber-300);
+
+  /* ── 타이포그래피 ─────────────────────────────────────────────── */
+  --font-sans: "Pretendard Variable", system-ui, -apple-system, sans-serif;
+
+  /* font-size-100..900 -> text-100..text-900.
+     --text-<name>--line-height 는 의도적으로 선언하지 않는다.
+     선언하면 text-300 하나가 행간까지 지정해 leading-tight / leading-normal 과 충돌하고,
+     디자인에서는 heading-sm 과 body-lg 가 같은 16px 에 서로 다른 행간을 쓴다. */
+  --text-100: 12px;
+  --text-200: 14px;
+  --text-300: 16px;
+  --text-400: 20px;
+  --text-500: 24px;
+  --text-600: 28px;
+  --text-700: 32px;
+  --text-800: 36px;
+  --text-900: 40px;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Tailwind 기본값(1.25 / 1.5)을 디자인 값으로 덮는다. */
+  --leading-tight: 1.2;
+  --leading-normal: 1.4;
+
+  /* 원본에 없던 파생 토큰. 각 텍스트 노드에 px 로 하드코딩돼 있던 -2% 를 em 하나로 대체. */
+  --tracking-ds: -0.02em;
+}
+
+/**
+ * 스페이싱은 `@theme` 밖에 둔다.
+ *
+ * @theme 에 --spacing-8 을 넣으면 Tailwind 의 p-8 이 32px -> 8px 로 조용히 바뀐다.
+ * 기본 동적 스케일(--spacing: 0.25rem)이 이미 디자인 토큰과 1:1 로 일치하므로
+ * 유틸리티를 새로 만들지 않고, Tailwind 를 쓰지 않는 소비자를 위해 변수만 노출한다.
+ *
+ *   spacing-8  8px   p-2 gap-2      spacing-20  20px  p-5 gap-5
+ *   spacing-12 12px  p-3 gap-3      spacing-24  24px  p-6 gap-6
+ *   spacing-16 16px  p-4 gap-4      spacing-32  32px  p-8 gap-8
+ */
+:root {
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+}

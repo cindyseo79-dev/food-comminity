@@ -1,26 +1,17 @@
 @import "tailwindcss";
+@import "../design-system/tokens/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/**
+ * 디자인 시스템 기본값.
+ *
+ * body 에 시맨틱 토큰을 지정하면 Text 컴포넌트가 색을 직접 다루지 않고
+ * 상속만으로 디자인 기본값(color-text-default)과 일치한다.
+ *
+ * Next.js 스타터의 --background / --foreground 와 Geist 폰트 설정은 제거했다.
+ * 디자인 시스템에 없는 값이고, 다크 테마도 Pencil 파일에 정의되어 있지 않다.
+ */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background-default);
+  color: var(--color-text-default);
+  font-family: var(--font-sans);
 }
