@@ -101,6 +101,12 @@ export type TextProps = {
   as?: ElementType;
   className?: string;
   children?: ReactNode;
+  /**
+   * `<label>` 과 짝지을 필드 id. `as="label"` 로 쓸 때를 위한 명시적 허용이다 —
+   * `Text` 는 `as` 를 범용 `ElementType` 으로만 받아 실제 태그별 속성을 다형적으로
+   * 추론하지 못하므로, 자주 쓰는 `label` 용도만 예외적으로 타입에 열어둔다.
+   */
+  htmlFor?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'className' | 'children'>;
 
 /**
