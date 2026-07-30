@@ -219,3 +219,26 @@ export const SPACING_UTILITIES: Record<
  * em 단위 토큰 하나로 대체했다. 원본에 없던 파생 토큰이다.
  */
 export const TRACKING = '-0.02em';
+
+/**
+ * 모서리 반경. 원본 .pen 에 변수가 없고 컴포넌트마다 하드코딩되어 있어서
+ * 전체 컴포넌트를 조사해 실제 사용값만 뽑았다. 발명한 값은 없다.
+ *
+ * Tailwind 기본 `--radius-sm/lg/xl` 을 덮으면 `rounded-lg` 의 의미가 8px -> 12px 로
+ * 조용히 바뀌므로, 스페이싱과 같은 이유로 픽셀값 이름을 쓴다 (`rounded-12`).
+ *
+ * 원형/알약 모양은 토큰으로 만들지 않고 `rounded-full` 을 쓴다 —
+ * 원본에서 Badge 999, IconButton 24(높이 48), Chip 16(높이 32), Switch 10(높이 20),
+ * Skeleton Circle 36(지름 72) 은 모두 "높이의 절반" 이라 알약을 의도한 것이다.
+ */
+export const RADIUS = {
+  'radius-4': { value: '4px', usedBy: ['Checkbox 컨트롤', 'Skeleton 텍스트 줄'] },
+  'radius-8': { value: '8px', usedBy: ['MenuItem', 'Skeleton Rectangle'] },
+  'radius-10': { value: '10px', usedBy: ['Button sm', 'SelectItem', 'Toast', 'Menu'] },
+  'radius-12': {
+    value: '12px',
+    usedBy: ['Button md', 'TextField', 'Textarea', 'Select', 'FileUploader'],
+  },
+  'radius-14': { value: '14px', usedBy: ['Button lg', 'Card', 'Modal 다이얼로그'] },
+  'radius-18': { value: '18px', usedBy: ['BottomSheet 패널 상단'] },
+} as const satisfies Record<string, { value: string; usedBy: string[] }>;

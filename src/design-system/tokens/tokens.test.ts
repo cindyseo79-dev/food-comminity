@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest';
 
 import {
   PRIMITIVE_COLORS,
+  RADIUS,
   SEMANTIC_COLORS,
   SPACING,
   TYPOGRAPHY,
@@ -121,6 +122,49 @@ describe('스페이싱은 Tailwind 유틸리티를 덮지 않는다', () => {
     const inTheme = [...theme.keys()].filter((name) => name.startsWith('--spacing-'));
 
     expect(inTheme).toEqual([]);
+  });
+});
+
+describe('radius', () => {
+  test('디자인에서 실제로 쓰이는 6개 값이다', () => {
+    // 원본 .pen 에는 radius 변수가 없고 컴포넌트마다 하드코딩되어 있다.
+    // 전체 컴포넌트를 조사해 실제 사용값만 토큰으로 뽑았다 — 새로 발명한 값이 아니다.
+    expect(Object.keys(RADIUS)).toEqual([
+      'radius-4',
+      'radius-8',
+      'radius-10',
+      'radius-12',
+      'radius-14',
+      'radius-18',
+    ]);
+  });
+
+  test('모든 radius 토큰이 @theme 에 같은 값으로 선언되어 있다', () => {
+    const mismatched = Object.entries(RADIUS)
+      .filter(([name, spec]) => theme.get(`--${name}`) !== spec.value)
+      .map(([name, spec]) => `${name}: ts=${spec.value} css=${theme.get(`--${name}`)}`);
+
+    expect(mismatched).toEqual([]);
+  });
+
+  test('Tailwind 기본 t셔츠 사이즈 이름을 덮지 않는다', () => {
+    // --radius-sm 을 8px 로 덮으면 rounded-sm 이 4px -> 8px 로 조용히 바뀐다.
+    // 픽셀값 이름을 쓰면 기본 스케일과 공존한다.
+    const shadowed = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'].filter((name) =>
+      theme.has(`--radius-${name}`)
+    );
+
+    expect(shadowed).toEqual([]);
+  });
+
+  test('각 토큰이 어느 컴포넌트에서 왔는지 기록되어 있다', () => {
+    // `as const` 리터럴 타입을 넓혀서 비교한다. 좁은 타입 그대로면 TS 가 현재 항목만 보고
+    // length 가 0 일 수 없다고 단정해 컴파일 에러를 낸다 — 이 검사는 앞으로 추가되는
+    // 토큰(근거 없이 발명된 radius)을 막기 위한 것이다.
+    const entries = Object.entries(RADIUS) as [string, { value: string; usedBy: readonly string[] }][];
+    const undocumented = entries.filter(([, spec]) => spec.usedBy.length === 0).map(([name]) => name);
+
+    expect(undocumented).toEqual([]);
   });
 });
 
