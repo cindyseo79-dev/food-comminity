@@ -16,7 +16,13 @@ export type UploadFile = {
 };
 
 export type FileUploaderProps = {
-  /** 드롭존 위 안내. 기본값은 원본 문구. 에러 시 error 문구·색으로 교체된다. */
+  /**
+   * 드롭존 위 안내. 기본값은 원본 문구.
+   *
+   * `error` 일 때도 이 값이 있으면 그대로 쓴다 — 에러 사유는 화면마다 다르다.
+   * (등록 화면 dNx5v 는 "사진을 1장 이상 추가해주세요", 컴포넌트 시안은 형식 오류를 예시로 든다.)
+   * 지정하지 않으면 컴포넌트 시안의 기본 에러 문구로 떨어진다.
+   */
   helperText?: string;
   error?: boolean;
   disabled?: boolean;
@@ -47,7 +53,7 @@ const STATUS_LABEL: Record<FileStatus, (file: UploadFile) => string> = {
  * `files` 로 받아 그리는 제어형 컴포넌트다. 네트워크는 소비자 소관.
  */
 export function FileUploader({
-  helperText = 'JPG, PNG · 최대 10MB',
+  helperText,
   error = false,
   disabled = false,
   onFiles,
@@ -91,7 +97,7 @@ export function FileUploader({
         aria-disabled={disabled || undefined}
         className={disabled ? 'text-text-disabled' : error ? 'text-text-error' : 'text-text-muted'}
       >
-        {error ? '지원하지 않는 파일 형식입니다.' : helperText}
+        {helperText ?? (error ? '지원하지 않는 파일 형식입니다.' : 'JPG, PNG · 최대 10MB')}
       </Text>
 
       <div

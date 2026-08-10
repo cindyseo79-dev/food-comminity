@@ -153,6 +153,39 @@ export const LabelAssociation: Story = {
   },
 };
 
+/**
+ * trailing 아이콘은 기본적으로 장식이다. `onTrailingIconClick` 을 넘길 때만 버튼이 된다 —
+ * 시안 08·09(CCCIj · MllwR) 검색창의 X 가 그 경우다.
+ *
+ * 아무 일도 하지 않는 X 를 검색창에 두지 않기 위해 열어둔 프로퍼티라, 넘기지 않았을 때는
+ * 버튼이 되지 않는 것까지 함께 확인한다.
+ */
+export const TrailingIconAction: Story = {
+  args: {
+    label: '장소 검색',
+    leadingIcon: 'search',
+    trailingIcon: 'close',
+    trailingIconLabel: '검색어 지우기',
+    defaultValue: '망원동 티라미수',
+    size: 'lg',
+    helperText: '검색 결과 3개',
+  },
+  render: (args) => (
+    <div className="flex flex-col gap-6 bg-background-default p-8">
+      <TextField {...args} onTrailingIconClick={fn()} />
+      {/* onTrailingIconClick 없이 같은 아이콘 — 버튼이 아니라 그냥 그려진 도형이다. */}
+      <TextField {...args} label="장소 검색 (장식)" helperText="누를 수 없는 trailing 아이콘" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const buttons = canvas.getAllByRole('button', { name: '검색어 지우기' });
+    await expect(buttons).toHaveLength(1);
+
+    await userEvent.click(buttons[0]);
+    await expect(buttons[0]).toBeVisible();
+  },
+};
+
 export const Playground: Story = {
   args: { helperText: '필수 입력 항목입니다.' },
   argTypes: {

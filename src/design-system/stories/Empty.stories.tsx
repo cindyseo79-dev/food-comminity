@@ -67,3 +67,34 @@ export const Default: Story = {
     await expect(second.querySelectorAll('svg')).toHaveLength(0);
   },
 };
+
+/**
+ * `tone="subtle"` — 56 원 · background-surface · muted 아이콘.
+ *
+ * 시안 09(MllwR)처럼 화면의 일부만 비었을 때 쓴다. 기본 strong 은 72 원에
+ * 짙은 secondary 배경이라 검색창과 직접 입력 카드 사이에 끼우면 그 원이 화면을 먹는다.
+ */
+export const SubtleTone: Story = {
+  render: () => (
+    <div className="flex flex-col gap-8 bg-background-default p-8 sm:flex-row">
+      <div className="w-[320px] rounded-14 border border-border-default bg-background-elevated">
+        <Empty icon="image" heading="strong (기본)" description="화면 전체가 비었을 때." />
+      </div>
+      <div className="w-[320px] rounded-14 border border-border-default bg-background-elevated">
+        <Empty
+          tone="subtle"
+          icon="image"
+          heading="subtle"
+          description="화면의 일부만 비었을 때."
+        />
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const circleOf = (name: string) =>
+      canvas.getByRole('heading', { name }).parentElement!.querySelector('svg')!.parentElement!;
+
+    await expect(circleOf('strong (기본)')).toHaveClass(/bg-background-secondary/);
+    await expect(circleOf('subtle')).toHaveClass(/bg-background-surface/);
+  },
+};
