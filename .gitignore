@@ -44,3 +44,24 @@ next-env.d.ts
 
 *storybook.log
 storybook-static
+
+# 로컬 에이전트 설정·설치물. 사람마다 다르고, skills-lock.json 으로 다시 만들 수 있다.
+.claude/
+.agents/
+
+# 강의·기획·디자인 작업물. 앱 코드가 아니고 합쳐서 40MB 가까이 된다.
+/01-food-pm-skill-prd/
+/03-food-design-draft/
+/05-food-design-foundation-color/
+*.pen
+
+# 루트에 흩어진 강의 메모·데이터·스크린샷. src/ 아래 문서는 그대로 커밋된다.
+/*.txt
+/*.xlsx
+/*.png
+
+# public/images/ 에 같은 파일이 이미 있다. 이 폴더는 사본이라 올리지 않는다.
+/images/
+
+# Supabase 프로젝트 ref 가 들어있다. 공개 저장소에 올리지 않는다.
+.mcp.json
